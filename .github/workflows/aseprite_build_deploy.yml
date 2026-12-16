@@ -88,7 +88,7 @@ jobs:
         run: |
           if [ "${{ steps.ninja-cache.outputs.cache-hit }}" != "true" ]; then
             curl -L -o ninja.zip https://github.com/ninja-build/ninja/releases/download/v${{ env.NINJA_VERSION }}/ninja-win.zip
-            unzip ninja.zip -d ninja
+            7z x ninja.zip -oninja -y
           fi
           echo "${GITHUB_WORKSPACE}/ninja" >> "${GITHUB_PATH}"
 
@@ -122,13 +122,13 @@ jobs:
         shell: bash
         run: |
           curl -L -o Skia.zip https://github.com/aseprite/skia/releases/download/${{ env.SKIA_VERSION }}/Skia-Windows-Release-x64.zip
-          unzip Skia.zip -d skia
+          7z x Skia.zip -oskia -y
 
       - name: Download Aseprite Source
         shell: bash
         run: |
           curl -L -o aseprite-source.zip "https://github.com/aseprite/aseprite/releases/download/${{ needs.check-version.outputs.latest_tag }}/Aseprite-${{ needs.check-version.outputs.latest_tag }}-Source.zip"
-          unzip aseprite-source.zip -d aseprite
+          7z x aseprite-source.zip -oaseprite -y
           mkdir -p aseprite/build
 
       - name: Configure CMake (Windows)
